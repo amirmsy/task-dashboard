@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String    @db.Text
+  category    String
+  status      TaskStatus @default(PENDING)
+  request     String    @db.Text
+  results     String    @db.Text
+  metadata    Json?
+  images      String[]
+  links       String[]
+  files       String[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+
+  @@index([createdAt(sort: Desc)])
+  @@index([category])
+  @@index([status])
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
