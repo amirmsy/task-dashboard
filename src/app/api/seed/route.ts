@@ -28,7 +28,7 @@ const tasks = [
       'https://example.com/van3',
     ],
     files: [],
-    status: 'COMPLETED',
+    status: 'COMPLETED' as const,
   },
   {
     title: 'Building Entrance Design Concept',
@@ -53,7 +53,7 @@ const tasks = [
       'https://dezeen.com',
     ],
     files: ['designs/entrance-concept-v1.fig', 'designs/entrance-concept-v2.fig'],
-    status: 'COMPLETED',
+    status: 'COMPLETED' as const,
   },
   {
     title: 'Car Price Comparison - Electric SUVs 2024',
@@ -82,7 +82,7 @@ const tasks = [
       'https://kia.com/ev6',
     ],
     files: [],
-    status: 'COMPLETED',
+    status: 'COMPLETED' as const,
   },
   {
     title: 'Product Research - Ergonomic Office Chair',
@@ -110,7 +110,7 @@ const tasks = [
       'https://autonomous.ai/ergonomic-chair',
     ],
     files: [],
-    status: 'COMPLETED',
+    status: 'COMPLETED' as const,
   },
   {
     title: 'Travel Planning - Japan Cherry Blossom 2025',
@@ -137,7 +137,7 @@ const tasks = [
       'https://japantravel.com',
     ],
     files: ['travel/japan-2025-itinerary.pdf'],
-    status: 'IN_PROGRESS',
+    status: 'IN_PROGRESS' as const,
   },
 ]
 
