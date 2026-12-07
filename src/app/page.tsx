@@ -35,6 +35,23 @@ export default function Home() {
     fetchTasks()
   }, [])
 
+  // Check for AI-generated task draft on mount
+  useEffect(() => {
+    const draft = localStorage.getItem('aiTaskDraft')
+    if (draft) {
+      try {
+        const taskData = JSON.parse(draft)
+        localStorage.removeItem('aiTaskDraft')
+        setEditingTask(null)
+        setIsFormOpen(true)
+        // The TaskForm will read from localStorage or we can pass it directly
+        // For now, we'll let the form handle it
+      } catch (e) {
+        console.error('Failed to parse AI task draft:', e)
+      }
+    }
+  }, [])
+
   const handleCreateTask = async (data: CreateTaskInput) => {
     setSubmitting(true)
     try {
