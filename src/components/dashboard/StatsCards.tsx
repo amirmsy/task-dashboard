@@ -16,25 +16,66 @@ export function StatsCards({ tasks }: StatsCardsProps) {
   const categories = new Set(tasks.map(t => t.category)).size
 
   const stats = [
-    { label: 'Total Tasks', value: tasks.length, icon: FolderOpen, color: 'text-primary' },
-    { label: 'Completed', value: completed, icon: CheckCircle, color: 'text-green-500' },
-    { label: 'In Progress', value: inProgress, icon: Clock, color: 'text-yellow-500' },
-    { label: 'Categories', value: categories, icon: TrendingUp, color: 'text-purple-500' },
+    { 
+      label: 'کل تسک‌ها', 
+      value: tasks.length, 
+      icon: FolderOpen, 
+      color: 'text-primary',
+      bgColor: 'bg-primary/10 dark:bg-primary/20',
+      borderColor: 'border-l-4 border-primary'
+    },
+    { 
+      label: 'تکمیل شده', 
+      value: completed, 
+      icon: CheckCircle, 
+      color: 'text-green-600 dark:text-green-400',
+      bgColor: 'bg-green-100 dark:bg-green-900/30',
+      borderColor: 'border-l-4 border-green-500'
+    },
+    { 
+      label: 'در حال انجام', 
+      value: inProgress, 
+      icon: Clock, 
+      color: 'text-yellow-600 dark:text-yellow-400',
+      bgColor: 'bg-yellow-100 dark:bg-yellow-900/30',
+      borderColor: 'border-l-4 border-yellow-500'
+    },
+    { 
+      label: 'دسته‌بندی‌ها', 
+      value: categories, 
+      icon: TrendingUp, 
+      color: 'text-purple-600 dark:text-purple-400',
+      bgColor: 'bg-purple-100 dark:bg-purple-900/30',
+      borderColor: 'border-l-4 border-purple-500'
+    },
   ]
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
-      {stats.map((stat) => (
-        <Card key={stat.label}>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-                <p className="text-2xl font-bold">{stat.value}</p>
+      {stats.map((stat, index) => (
+        <Card 
+          key={stat.label} 
+          className={`glass relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${stat.borderColor} animate-fade-in-up`}
+          style={{ animationDelay: `${index * 50}ms` }}
+        >
+          <CardContent className="p-5">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                  {stat.label}
+                </p>
+                <p className="text-3xl font-bold text-foreground leading-none">
+                  {stat.value}
+                </p>
               </div>
-              <div className={cn('p-3 rounded-full bg-muted/50', stat.color)}>
-                <stat.icon className="h-5 w-5" />
+              <div className={`p-3 rounded-xl ${stat.bgColor} flex-shrink-0`}>
+                <stat.icon className={`h-6 w-6 ${stat.color}`} />
               </div>
+            </div>
+            
+            {/* Decorative accent */}
+            <div className="absolute bottom-0 right-0 w-20 h-20 opacity-5">
+              <stat.icon className={`h-full w-full ${stat.color}`} />
             </div>
           </CardContent>
         </Card>
