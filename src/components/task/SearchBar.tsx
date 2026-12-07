@@ -9,9 +9,10 @@ interface SearchBarProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
+  className?: string
 }
 
-export function SearchBar({ value, onChange, placeholder = 'Search...' }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder = 'Search...', className }: SearchBarProps) {
   const [localValue, setLocalValue] = useState(value)
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function SearchBar({ value, onChange, placeholder = 'Search...' }: Search
   }
 
   return (
-    <div className="relative w-full sm:w-64">
+    <div className={cn("relative w-full sm:w-64", className)}>
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
       <Input
         value={localValue}

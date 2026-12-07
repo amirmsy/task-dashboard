@@ -8,14 +8,15 @@ interface CategoryFilterProps {
   onChange: (value: string) => void
   categories: string[]
   placeholder: string
+  className?: string
 }
 
-export function CategoryFilter({ value, onChange, categories, placeholder }: CategoryFilterProps) {
+export function CategoryFilter({ value, onChange, categories, placeholder, className }: CategoryFilterProps) {
   return (
     <Select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full sm:w-48"
+      className={cn("w-full sm:w-48", className)}
     >
       <option value="">{placeholder}</option>
       {categories.map((cat) => (

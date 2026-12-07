@@ -36,7 +36,7 @@ const categoryColors: Record<string, string> = {
   Planning: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400',
 }
 
-function parseResultsForPreview(results: string) {
+function parseResultsForPreview(results: string): Array<Record<string, any>> | null {
   try {
     const parsed = JSON.parse(results)
     if (parsed.varieties && Array.isArray(parsed.varieties)) {
@@ -169,7 +169,9 @@ export function TaskCard({ task, onView, onEdit, onDelete, onCopyLink }: TaskCar
                           </div>
                         </div>
                         {item === previewData[0] && item.pricePerStem && (
-                          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity" title="بهترین قیمت" />
+                          <span className="relative group" title="بهترین قیمت">
+                            <Star className="h-4 w-4 fill-yellow-400 text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </span>
                         )}
                       </div>
                     )

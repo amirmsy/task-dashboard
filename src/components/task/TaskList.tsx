@@ -18,6 +18,32 @@ interface TaskListProps {
   onCreateNew: () => void
 }
 
+// Skeleton card component for loading state
+const SkeletonCard = () => (
+  <Card className="animate-pulse">
+    <CardContent className="p-5">
+      <div className="flex items-start gap-4">
+        <div className="w-20 h-20 rounded-xl bg-muted" />
+        <div className="flex-1 space-y-3">
+          <div className="h-5 w-3/4 bg-muted rounded" />
+          <div className="h-4 w-full bg-muted rounded" />
+          <div className="h-4 w-1/2 bg-muted rounded" />
+          <div className="flex gap-2">
+            <div className="h-6 w-20 bg-muted rounded-full" />
+            <div className="h-6 w-24 bg-muted rounded-full" />
+          </div>
+        </div>
+      </div>
+      <div className="mt-4 space-y-2">
+        <div className="h-4 w-1/3 bg-muted rounded" />
+        <div className="h-8 bg-muted rounded" />
+        <div className="h-8 bg-muted rounded" />
+        <div className="h-8 bg-muted rounded" />
+      </div>
+    </CardContent>
+  </Card>
+)
+
 export function TaskList({ onViewTask, onEditTask, onDeleteTask, onCopyLink, onCreateNew }: TaskListProps) {
   const [tasks, setTasks] = useState<Task[]>([])
   const [loading, setLoading] = useState(true)
@@ -92,32 +118,7 @@ export function TaskList({ onViewTask, onEditTask, onDeleteTask, onCopyLink, onC
 
   const hasActiveFilters = search || category || status
 
-  // Skeleton cards for loading
-  const SkeletonCard = () => (
-    <Card className="animate-pulse">
-      <CardContent className="p-5">
-        <div className="flex items-start gap-4">
-          <div className="w-20 h-20 rounded-xl bg-muted" />
-          <div className="flex-1 space-y-3">
-            <div className="h-5 w-3/4 bg-muted rounded" />
-            <div className="h-4 w-full bg-muted rounded" />
-            <div className="h-4 w-1/2 bg-muted rounded" />
-            <div className="flex gap-2">
-              <div className="h-6 w-20 bg-muted rounded-full" />
-              <div className="h-6 w-24 bg-muted rounded-full" />
-            </div>
-          </div>
-        </div>
-        <div className="mt-4 space-y-2">
-          <div className="h-4 w-1/3 bg-muted rounded" />
-          <div className="h-8 bg-muted rounded" />
-          <div className="h-8 bg-muted rounded" />
-          <div className="h-8 bg-muted rounded" />
-        </div>
-      </CardContent>
-    </Card>
-  )
-
+  // Loading state
   if (loading) {
     return (
       <div className="space-y-4 animate-fade-in-up">
@@ -272,7 +273,7 @@ export function TaskList({ onViewTask, onEditTask, onDeleteTask, onCopyLink, onC
                       {pageNum}
                     </button>
                   )
-                )}
+                })}
               </div>
               <Button
                 variant="outline"
